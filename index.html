@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matthew Storz — CV</title>
+<meta name="description" content="CV of Matthew Storz — Biomedical Sciences student at the University of South Florida, published researcher, and certified Home Health Aide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FDFDFB;
+  --ink:#14201B;
+  --pine:#006747;   /* USF green */
+  --gold:#B89A4E;   /* reserved for the publication tick */
+  --mist:#5F6E66;
+  --rule:#DEE4DF;
+  --fill:#FBF3D9;
+  --serif:"STIX Two Text", Georgia, "Times New Roman", serif;
+  --sans:"Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:1rem;
+  line-height:1.65;
+}
+a{color:var(--pine);text-decoration:none;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+a:hover,a:focus-visible{border-bottom-color:var(--pine)}
+:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+
+.wrap{max-width:44rem;margin:0 auto;padding:3.25rem 1.25rem 4rem}
+
+/* ---------- header: record label ---------- */
+header{padding-bottom:2rem;border-bottom:2px solid var(--ink)}
+h1{
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,7vw,3.1rem);
+  font-weight:600;
+  letter-spacing:-0.01em;
+  line-height:1.05;
+}
+.recordline{
+  margin-top:.9rem;
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--pine);
+}
+.contact{
+  margin-top:1rem;
+  font-size:.86rem;
+  color:var(--mist);
+  display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;
+}
+.contact a{color:var(--mist)}
+.contact a:hover{color:var(--pine)}
+
+/* ---------- sections ---------- */
+section{margin-top:2.6rem}
+h2{
+  font-family:var(--mono);
+  font-weight:500;
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mist);
+  margin-bottom:1.2rem;
+}
+.summary{
+  font-family:var(--serif);
+  font-size:1.08rem;
+  line-height:1.7;
+}
+
+/* ---------- chart rail: entries hang off a ruled left margin ---------- */
+.rail{border-left:1px solid var(--rule)}
+.entry{
+  position:relative;
+  padding:0 0 1.5rem 1.4rem;
+}
+.entry:last-child{padding-bottom:0}
+.entry::before{           /* tick mark on the rail */
+  content:"";
+  position:absolute;
+  left:-4px;top:.55em;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--pine);
+}
+.entry.milestone::before{background:var(--gold);box-shadow:0 0 0 3px #F4EBD3}
+.when{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.05em;
+  color:var(--mist);
+  display:block;
+  margin-bottom:.15rem;
+}
+h3{
+  font-family:var(--serif);
+  font-size:1.13rem;
+  font-weight:600;
+  line-height:1.3;
+}
+h3 em{font-style:italic;font-weight:600}
+.where{font-size:.88rem;color:var(--mist);margin-top:.1rem}
+.entry ul{margin:.5rem 0 0 1.05rem}
+.entry li{margin-bottom:.28rem;font-size:.95rem}
+.entry li::marker{color:var(--rule)}
+.plain{list-style:none;margin-left:0 !important}
+.plain li{padding-left:0}
+
+/* clinical-interests strip */
+.kicker{
+  font-family:var(--mono);
+  font-size:.78rem;
+  color:var(--pine);
+  margin-bottom:.9rem;
+}
+
+/* two-up lists for compact sections */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 2rem;list-style:none}
+.cols li{font-size:.95rem}
+.cols strong{font-weight:600}
+@media (max-width:520px){.cols{grid-template-columns:1fr}}
+
+/* ---------- placeholders to replace ---------- */
+.fill{
+  background:var(--fill);
+  border-radius:3px;
+  padding:0 .3em;
+  font-family:var(--sans);
+  font-size:.9em;
+  color:#6B5A1E;
+  white-space:nowrap;
+}
+
+footer{
+  margin-top:3.2rem;
+  padding-top:1.2rem;
+  border-top:1px solid var(--rule);
+  font-family:var(--mono);
+  font-size:.7rem;
+  color:var(--mist);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .wrap{animation:settle .5s ease-out both}
+  @keyframes settle{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- print: doubles as a paper resume ---------- */
+@media print{
+  body{background:#fff;font-size:11pt}
+  .wrap{max-width:100%;padding:0;animation:none}
+  a{color:inherit;border:none}
+  .fill{background:none;color:inherit}
+  .no-print{display:none}
+  section{margin-top:1.4rem}
+  .entry{padding-bottom:.9rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Matthew Storz</h1>
+  <p class="recordline">B.S. Biomedical Sciences · Minor in Chemistry · University of South Florida · Class of 2029</p>
+  <div class="contact">
+    <span><a href="mailto:matthewstorz08@gmail.com">matthewstorz08@gmail.com</a></span>
+    <span><a href="mailto:matthewstorz@usf.edu">matthewstorz@usf.edu</a></span>
+    <span>(813) 325-0411</span>
+    <span>Lithia, Florida</span>
+  </div>
+</header>
+
+<section id="profile">
+  <h2>Profile</h2>
+  <p class="summary">Biomedical Sciences major with a Chemistry minor at the University of South Florida, preparing for medical school. Co-author of a peer-reviewed article on anesthesia in patients with neurological disorders, certified Home Health Aide, and math and science tutor for underserved students.</p>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="rail">
+    <div class="entry">
+      <span class="when">Aug 2025 — expected May 2029</span>
+      <h3>University of South Florida</h3>
+      <p class="where">B.S. Biomedical Sciences · Minor in Chemistry (in progress) · Tampa, FL</p>
+      <ul>
+        <li>GPA: 3.56</li>
+        <li>Relevant coursework: General Chemistry I &amp; II, Biology I &amp; II, Physics I &amp; II, Calculus for Life Sciences</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <span class="when">Graduated 2025</span>
+      <h3>Winthrop College Prep Academy</h3>
+      <p class="where">High School Diploma</p>
+      <ul>
+        <li>Class rank 14 of 175 · Weighted GPA 6.235</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <h2>Research &amp; Publications</h2>
+  <div class="rail">
+    <div class="entry milestone">
+      <span class="when">2024 — 2025</span>
+      <h3><em>“The Effects of Anesthesia on People with Neurological Disorders”</em></h3>
+      <p class="where">Curieux Academic Journal (peer-reviewed), pp. 25–34 · Polygence Independent Research Program</p>
+      <ul>
+        <li>Co-authored under the mentorship of Grant Black, MD — MedStar Georgetown University Hospital / Cornell University · <a href="https://www.curieuxacademicjournal.com/_files/ugd/99711c_07d18b8abc56455a8481d8ecbd0aea45.pdf">Read the paper</a></li>
+        <li>Conducted an extensive literature review on anesthetic mechanisms and their intersection with neurological comorbidities</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="clinical">
+  <h2>Clinical Experience</h2>
+  <div class="rail">
+    <div class="entry">
+      <span class="when">Certified July 2026</span>
+      <h3>Home Health Aide</h3>
+      <p class="where">Senior Helpers · PRN</p>
+      <ul>
+        <li>Certified HHA; beginning PRN shifts in home-care settings</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <span class="when">May 2025 — present</span>
+      <h3>Dermatology Intern</h3>
+      <p class="where">Brandon Dermatology</p>
+      <ul>
+        <li>Perform medical-assistant duties in an outpatient dermatology practice</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <span class="when">2025 — 2026</span>
+      <h3>Physician Shadowing</h3>
+      <p class="where">Multiple clinical settings</p>
+      <ul>
+        <li>Dr. Patil — 10+ hours in a skilled nursing facility, observing geriatric care and complex multimorbidity management</li>
+        <li>Dr. Berrios — 80+ hours across a broad range of patient-centered clinical encounters</li>
+        <li>Documented observations on diagnostic reasoning, patient communication, and care coordination</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <h2>Teaching &amp; Mentorship</h2>
+  <div class="rail">
+    <div class="entry">
+      <span class="when">2025 — present</span>
+      <h3>Math &amp; Science Tutor</h3>
+      <p class="where">Independent / community outreach</p>
+      <ul>
+        <li>Tutor underserved students in mathematics and science across multiple weekly sessions, adapting instruction to individual learning styles</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <span class="when">2021 — 2024</span>
+      <h3>Teaching Assistant</h3>
+      <p class="where">Riverview Montessori School</p>
+      <ul>
+        <li>Supervised and supported 60+ students daily; mentored new staff on classroom procedures and student engagement</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <h2>Leadership &amp; Athletics</h2>
+  <div class="rail">
+    <div class="entry">
+      <span class="when">2023</span>
+      <h3>Vice President, Marine Club</h3>
+      <p class="where">Winthrop College Prep Academy</p>
+      <ul>
+        <li>Co-led programming on marine biology and conservation; coordinated volunteer efforts at local beaches and marine institutions</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <span class="when">2024 — 2025</span>
+      <h3>Intramural Basketball Program</h3>
+      <p class="where">Winthrop College Prep Academy</p>
+      <ul>
+        <li>Organized scheduling and player coordination; developed a hybrid rules framework adopted program-wide</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <span class="when">2021 — 2025</span>
+      <h3>Varsity Wrestling</h3>
+      <p class="where">Riverview High School</p>
+      <ul>
+        <li>Competed four varsity seasons; mentored incoming athletes on technique, training habits, and team culture</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="rail">
+    <div class="entry">
+      <span class="when">2026</span>
+      <h3>JARVIS — personal academic dashboard</h3>
+      <ul>
+        <li>Built a local web app (Python server + browser UI) integrating Gmail, Canvas, and the Claude API</li>
+        <li>Features assignment tracking, exam countdowns, a premed hours tracker, and an AI chat panel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <h2>Interests</h2>
+  <p class="kicker">Clinical: Dermatology · Anesthesiology · Neurological Medicine · Biomedical Research</p>
+  <ul class="cols">
+    <li><strong>Competitive bowling</strong> — two-handed delivery, ~160 average; studies lane topography and ball motion</li>
+    <li><strong>Cooking</strong> — hosting group dinners, experimenting across cuisines</li>
+    <li><strong>Automotive</strong> — vehicle mechanics, performance, and car culture</li>
+    <li><strong>Astronomy</strong> — cosmology, planetary science, space exploration</li>
+    <li><strong>Gaming</strong> — strategy and reaction-based titles</li>
+    <li><strong>Fitness</strong> — conditioning rooted in a competitive wrestling background</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Matthew Storz · Updated July 2026</span>
+</footer>
+
+</div>
+</body>
+</html>
